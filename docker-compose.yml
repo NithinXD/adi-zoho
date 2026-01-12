@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: dressshop_db
+    environment:
+      POSTGRES_DB: dressshop
+      POSTGRES_USER: dressshop
+      POSTGRES_PASSWORD: dressshop
+    ports:
+      - "5432:5432"
+    volumes:
+      - dressshop_pgdata:/var/lib/postgresql/data
+
+volumes:
+  dressshop_pgdata:
